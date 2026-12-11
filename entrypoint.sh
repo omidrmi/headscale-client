@@ -20,7 +20,7 @@ fi
 sysctl -w net.ipv4.ip_forward=1 >/dev/null 2>&1 || true
 sysctl -w net.ipv6.conf.all.forwarding=1 >/dev/null 2>&1 || true
 
-tailscaled --state="${TS_STATE_DIR}/tailscaled.state" --socket="${TS_SOCKET}" &
+tailscaled --tun=userspace-networking --state="${TS_STATE_DIR}/tailscaled.state" --socket="${TS_SOCKET}" &
 TS_PID=$!
 
 sleep 2
